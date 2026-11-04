@@ -60,6 +60,11 @@ const RADIUS = 'var(--hub-side-panel-border-radius, 0px)';
 const INSET = 'var(--hub-side-panel-inset, 0px)';
 const OUTER_RADIUS = `min(${RADIUS}, ${INSET})`;
 
+/** A literal for use inside a `RegExp`. */
+function escape(text: string): string {
+	return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 describe('hub-side-panel shape tokens', () => {
 	beforeEach(() => {
 		const fixture = TestBed.createComponent(HubSidePanelComponent);
@@ -100,6 +105,20 @@ describe('hub-side-panel shape tokens', () => {
 		expect(declaration(startRule(), 'border-end-end-radius')).toBe(RADIUS);
 		expect(declaration(startRule(), 'border-start-start-radius')).toBe(OUTER_RADIUS);
 		expect(declaration(startRule(), 'border-end-start-radius')).toBe(OUTER_RADIUS);
+	});
+
+	it('draws the whole outline once the panel is held off the edge, and one line while flush', () => {
+		// The three sides against the container take `min(width, inset × 1000)`: 0 while flush, the
+		// full width as soon as there is a gap. The side facing the content always has the full width,
+		// so a flush panel draws exactly the one line it always did.
+		const width = 'var(--hub-side-panel-border-width, var(--hub-ref-border-width, 1px))';
+		const edge = `min(${width}, ${INSET} * 1000)`;
+
+		expect(declaration(baseRule(), 'border')).toMatch(new RegExp(`^${escape(edge)} solid `));
+		expect(declaration(baseRule(), 'border-inline-start-width')).toBe(width);
+
+		expect(declaration(startRule(), 'border-inline-start-width')).toBe(edge);
+		expect(declaration(startRule(), 'border-inline-end-width')).toBe(width);
 	});
 
 	it('changes the rule once the tokens are given a value', () => {

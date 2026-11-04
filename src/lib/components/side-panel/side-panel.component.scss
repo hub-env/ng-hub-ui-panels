@@ -22,8 +22,9 @@
 // resolves against the same box — the container's content box for a docked panel, its padding
 // box for an `over` one.
 $width: min(var(--hub-side-panel-width, 24rem), 100%);
-$border: var(--hub-side-panel-border-width, var(--hub-ref-border-width, 1px)) solid
-	var(--hub-side-panel-border-color, var(--hub-sys-border-color-default, #dee2e6));
+$border-width: var(--hub-side-panel-border-width, var(--hub-ref-border-width, 1px));
+$border-color: var(--hub-side-panel-border-color, var(--hub-sys-border-color-default, #dee2e6));
+$border: $border-width solid $border-color;
 $duration: var(--hub-side-panel-transition-duration, var(--hub-sys-transition-duration-base, 260ms));
 $easing: var(--hub-side-panel-transition-easing, var(--hub-sys-transition-timing-function-base, ease));
 $padding-y: var(--hub-side-panel-padding-y, var(--hub-ref-space-3, 1rem));
@@ -43,6 +44,13 @@ $inset: var(--hub-side-panel-inset, 0px);
 // reason `--hub-modal-offcanvas-border-radius` defaults to `0`. Once the panel floats free, all
 // four round alike and the one token is still the only dial.
 $outer-radius: min(#{$radius}, #{$inset});
+
+// The same reasoning for the border. Flush, the panel draws one line, on the side facing the
+// content: the other three sides touch the container and a line there would double its edge. Held
+// off the edge, it is a card and needs its whole outline, or that one line reads as a loose stroke
+// beside the rounded corners. CSS cannot branch on a length, but `min()` can: the inset times a
+// thousand is `0px` while flush and dwarfs any border width once there is a gap at all.
+$edge-border-width: min(#{$border-width}, calc(#{$inset} * 1000));
 $slide:
 	margin-inline-start $duration $easing,
 	margin-inline-end $duration $easing;
@@ -64,7 +72,8 @@ $slide:
 	visibility: hidden;
 	color: var(--hub-side-panel-color, var(--hub-sys-text-body, #212529));
 	background: var(--hub-side-panel-bg, var(--hub-sys-surface-page, #fff));
-	border-inline-start: $border;
+	border: $edge-border-width solid $border-color;
+	border-inline-start-width: $border-width;
 	border-start-start-radius: #{$radius};
 	border-end-start-radius: #{$radius};
 	border-start-end-radius: #{$outer-radius};
@@ -78,8 +87,8 @@ $slide:
 	order: -1;
 	margin-inline-end: #{$inset};
 	margin-inline-start: calc(-1 * (#{$width} + #{$inset}));
-	border-inline-start: 0;
-	border-inline-end: $border;
+	border-inline-start-width: $edge-border-width;
+	border-inline-end-width: $border-width;
 	border-start-start-radius: #{$outer-radius};
 	border-end-start-radius: #{$outer-radius};
 	border-start-end-radius: #{$radius};

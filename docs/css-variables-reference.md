@@ -143,18 +143,15 @@ value inherited from above, so reading them this way is what lets you set them o
 `position`, so an `end` panel rounds its inline-start corners and a `start` panel its inline-end
 ones. The corners touching the container edge stay square while the panel is flush against it —
 rounding them there would only show the container through the gap — and round with the rest as
-soon as `--hub-side-panel-inset` moves the panel off the edge:
+soon as `--hub-side-panel-inset` moves the panel off the edge. The border follows the same rule:
+flush, the panel draws one line, on the side facing the content; held off the edge, it draws its
+whole outline, like a card.
 
 ```css
-/* A panel floating free of the edge, rounded on all four corners. */
+/* A panel floating free of the edge, rounded and outlined on all four sides. */
 .app-shell {
 	--hub-side-panel-inset: 1rem;
 	--hub-side-panel-border-radius: 0.75rem;
-	/* The single edge border stops short of the rounded corners and reads as a stray line
-	   once the panel touches nothing. A docked panel takes no shadow either
-	   (--hub-side-panel-box-shadow is read in `over` mode only), so what separates a
-	   floating one is the surface behind it. */
-	--hub-side-panel-border-width: 0;
 }
 ```
 

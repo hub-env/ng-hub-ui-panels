@@ -5,6 +5,22 @@ All notable changes to the ng-hub-ui-panels library will be documented in this f
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [22.18.2] - 2026-11-04
+
+### Fixed
+
+- **A side panel held off the edge draws its whole outline.** With `--hub-side-panel-inset` set,
+  the panel floats like a card, but it kept the single border line on the side facing the
+  content, which stopped short of the rounded corners and read as a loose stroke. The three sides
+  against the container now take the border width as soon as there is a gap
+  (`min(width, inset × 1000)`, which is 0 while flush), so a flush panel still draws exactly one
+  line and a floating one its full outline. A product that set `--hub-side-panel-border-width: 0`
+  to hide the stray line can drop that rule.
+- **The muted-text fallback is the accessible grey.** `panels.variables.scss` wrote
+  `var(--hub-sys-text-muted, #6c757d)`; the value after the comma is now `#6a737b`, the grey
+  `ng-hub-ui-ds` moved to because `#6c757d` reads 4.44:1 on the elevated surface. It only paints
+  when the design system is not loaded.
+
 ## [22.18.1] - 2026-10-26
 
 ### Changed
