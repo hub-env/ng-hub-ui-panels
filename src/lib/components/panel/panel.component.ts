@@ -79,6 +79,7 @@ import { HUB_PANEL } from './panel.token';
 		'[class.hub-panels__panel--accordion]': 'accordionView()',
 		'[class.hub-panels__panel--toggle-start]': 'toggleAtStart()',
 		'[class.hub-panels__panel--card]': 'cardView() && !alertView()',
+		'[class.hub-glass-surface]': 'cardView() && !alertView()',
 		'[class.hub-panels__panel--alert]': 'alertView()',
 		'[class.hub-panels__panel--fill]': 'fill()',
 		'[class.hub-panels__panel--flush]': 'flush()'

@@ -113,6 +113,14 @@ The library ships five components — `hub-panels` (the container), `hub-panel` 
 |                   | `--hub-accordion-*` compatibility contract                                  |       ❌        |
 |                   | Card and band tokens (`--hub-panels-card-*`, `--hub-panels-panel-header-*`) |       ✅        |
 
+## Glass
+
+| Category       | Functionality                                                                      | Example Covered |
+| :------------- | :--------------------------------------------------------------------------------- | :-------------: |
+| **Card view**  | `hub-glass-surface` with tint, sheen and rim (no blur); bands on the inner opacity |       ❌        |
+|                | Alert, strip and accordion views unchanged                                         |       ❌        |
+| **Side panel** | Glass surface with blur in `over` mode only                                        |       ❌        |
+
 ## Accessibility
 
 | Category         | Functionality                                              | Example Covered |

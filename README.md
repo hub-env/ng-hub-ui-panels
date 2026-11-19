@@ -599,6 +599,10 @@ providers: [{ provide: HubPanelsConfig, useValue: { ...new HubPanelsConfig(), ty
 
 ---
 
+## Glass
+
+With the glass layer of `ng-hub-ui-ds` on (an ancestor with `data-hub-glass` or `data-theme="glass"`), the card view takes a translucent background, a sheen and a light rim (no blur, since a card sits in the page flow), and its header and footer bands let the card's tint show through. Alert, strip and accordion views do not change. The side panel turns to glass, with backdrop blur, only in `over` mode. Without the layer nothing changes. The layer comes from `ng-hub-ui-ds`; `provideHubGlassLight()` from `ng-hub-ui-utils` makes the sheen follow the pointer.
+
 ## 🎨 Styling
 
 Everything is themed through `--hub-panels-*` CSS custom properties. See

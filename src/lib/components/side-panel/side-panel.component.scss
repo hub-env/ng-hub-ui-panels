@@ -102,7 +102,19 @@ $slide:
 	// Local to the container, which isolates its stacking context: the panel only has to beat the
 	// page content, which the container keeps at level 0.
 	z-index: var(--hub-side-panel-zindex, 1);
-	box-shadow: var(--hub-side-panel-box-shadow, var(--hub-sys-shadow-lg, 0 1rem 3rem rgba(0, 0, 0, 0.175)));
+	// Glass when an ancestor turns the layer on (ng-hub-ui-ds), and only while the panel floats over
+	// the page; docked beside it there is nothing behind to see through.
+	background-color: color-mix(
+		in srgb,
+		var(--hub-side-panel-bg, var(--hub-sys-surface-page, #fff)) var(--hub-sys-glass-opacity, 100%),
+		transparent
+	);
+	background-image: var(--hub-sys-glass-sheen, none);
+	-webkit-backdrop-filter: var(--hub-sys-glass-filter, none);
+	backdrop-filter: var(--hub-sys-glass-filter, none);
+	box-shadow:
+		var(--hub-sys-glass-rim, 0 0 #0000),
+		var(--hub-side-panel-box-shadow, var(--hub-sys-shadow-lg, 0 1rem 3rem rgba(0, 0, 0, 0.175)));
 }
 
 :host(.hub-side-panel--over.hub-side-panel--start) {

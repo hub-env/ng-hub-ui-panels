@@ -63,7 +63,12 @@
 	gap: var(--hub-panels-panel-header-content-gap);
 	padding: var(--hub-panels-panel-header-padding-y) var(--hub-panels-panel-header-padding-x);
 	color: var(--hub-panels-panel-header-color);
-	background: var(--hub-panels-panel-header-bg, var(--hub-sys-surface-elevated, #f8f9fa));
+	// Inside a glass card the band lets the card's tint show through instead of adding its own.
+	background-color: color-mix(
+		in srgb,
+		var(--hub-panels-panel-header-bg, var(--hub-sys-surface-elevated, #f8f9fa)) var(--hub-sys-glass-inner-opacity, 100%),
+		transparent
+	);
 	font-weight: var(--hub-panels-panel-header-font-weight);
 	border-bottom: var(--hub-panels-panel-header-border-width) solid var(--hub-panels-panel-header-border-color);
 
@@ -82,7 +87,12 @@
 	gap: var(--hub-panels-panel-header-content-gap);
 	padding: var(--hub-panels-panel-header-padding-y) var(--hub-panels-panel-header-padding-x);
 	color: var(--hub-panels-panel-header-color);
-	background: var(--hub-panels-panel-header-bg, var(--hub-sys-surface-elevated, #f8f9fa));
+	// Inside a glass card the band lets the card's tint show through instead of adding its own.
+	background-color: color-mix(
+		in srgb,
+		var(--hub-panels-panel-header-bg, var(--hub-sys-surface-elevated, #f8f9fa)) var(--hub-sys-glass-inner-opacity, 100%),
+		transparent
+	);
 	border-top: var(--hub-panels-panel-header-border-width) solid var(--hub-panels-panel-header-border-color);
 
 	// Canonical card-footer flow: leading meta (e.g. a timestamp) floats to the
@@ -100,10 +110,16 @@
 	display: flex;
 	flex-direction: column;
 	color: var(--hub-panels-card-color);
-	background: var(--hub-panels-card-bg);
+	// Glass when an ancestor turns the layer on (ng-hub-ui-ds); opaque otherwise. Tint, sheen and rim
+	// only, no backdrop blur: a card sits in the page flow, where the blur has nothing behind it but
+	// the page backdrop, and Chrome darkens its edge while the card is half off screen.
+	background-color: color-mix(in srgb, var(--hub-panels-card-bg) var(--hub-sys-glass-opacity, 100%), transparent);
+	background-image: var(--hub-sys-glass-sheen, none);
 	border: var(--hub-panels-card-border-width) var(--hub-panels-card-border-style) var(--hub-panels-card-border-color);
 	border-radius: var(--hub-panels-card-border-radius);
-	box-shadow: var(--hub-panels-card-box-shadow, var(--hub-sys-shadow-sm, 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075)));
+	box-shadow:
+		var(--hub-sys-glass-rim, 0 0 #0000),
+		var(--hub-panels-card-box-shadow, var(--hub-sys-shadow-sm, 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075)));
 	overflow: hidden; // clip the header/footer bands to the rounded corners
 
 	// Card body padding (only in card view; in strip/accordion views the

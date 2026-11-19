@@ -5,6 +5,12 @@ All notable changes to the ng-hub-ui-panels library will be documented in this f
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [22.19.0] - 2026-11-19
+
+### Added
+
+- **Glass layer.** Under the `ng-hub-ui-ds` glass layer (an ancestor with `data-hub-glass` or `data-theme="glass"`), the card view carries `hub-glass-surface` and takes a translucent background, a sheen and a light rim, without blur; the header and footer bands use `--hub-sys-glass-inner-opacity`. Alert, strip and accordion views are not surfaces and do not change. The side panel carries `hub-glass-surface` only in `over` mode, where it also blurs what is behind it; docked beside the content it stays opaque. Every value is read with an opaque fallback, so nothing changes without the layer.
+
 ## [22.18.2] - 2026-11-04
 
 ### Fixed

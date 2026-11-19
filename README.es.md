@@ -606,6 +606,10 @@ providers: [{ provide: HubPanelsConfig, useValue: { ...new HubPanelsConfig(), ty
 
 ---
 
+## Glass
+
+Con la capa glass de `ng-hub-ui-ds` activa (un ancestro con `data-hub-glass` o `data-theme="glass"`), la vista de tarjeta toma un fondo translúcido, un destello y un borde de luz (sin desenfoque, porque la tarjeta va dentro del flujo de la página), y sus bandas de cabecera y pie dejan ver el tinte de la tarjeta. Las vistas de alerta, pestañas y acordeón no cambian. El panel lateral pasa a glass, con desenfoque del fondo, solo en modo `over`. Sin la capa no cambia nada. La capa viene de `ng-hub-ui-ds`; `provideHubGlassLight()` de `ng-hub-ui-utils` hace que el destello siga al puntero.
+
 ## 🎨 Estilos
 
 Todo se tematiza con variables CSS `--hub-panels-*`. Consulta

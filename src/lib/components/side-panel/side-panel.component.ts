@@ -85,6 +85,7 @@ const TABBABLE =
 		'[class.hub-side-panel--open]': 'open()',
 		'[class.hub-side-panel--side]': "effectiveMode() === 'side'",
 		'[class.hub-side-panel--over]': "effectiveMode() === 'over'",
+		'[class.hub-glass-surface]': "effectiveMode() === 'over'",
 		'[class.hub-side-panel--start]': "position() === 'start'",
 		'[class.hub-side-panel--end]': "position() === 'end'",
 		'(keydown.escape)': 'onEscape($event)'
