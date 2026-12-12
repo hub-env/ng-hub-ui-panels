@@ -1,4 +1,4 @@
-@if (!isAccordionView() && !isCardView()) {
+@if (!isAccordionView() && !isCardView() && !hidesSingleTab()) {
 	@if (multiple()) {
 		<div class="hub-panels__multiple-layout">
 			@for (group of multipleHeaderGroups(); track group.activePanel ?? group.headers[0]) {

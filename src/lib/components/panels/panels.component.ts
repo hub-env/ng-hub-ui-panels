@@ -94,6 +94,7 @@ import { HUB_PANEL } from '../panel/panel.token';
 		'[class.hub-panels--tabs]': "type() === 'tabs'",
 		'[class.hub-panels--pills]': "type() === 'pills'",
 		'[class.hub-panels--card]': 'isCardView()',
+		'[class.hub-panels--single-tab]': 'hidesSingleTab()',
 		'[class.hub-panels--vertical]': 'vertical() && !isAccordionView() && !isCardView()',
 		'[class.hub-panels--accordion]': 'isAccordionView()',
 		'[class.hub-panels--toggle-start]': "isAccordionView() && togglePosition() === 'start'",
@@ -214,6 +215,19 @@ export class HubPanelsComponent implements ControlValueAccessor {
 
 	/** Currently active panel, if any (the first one, under `multiple`). */
 	readonly activePanel = computed(() => this.panels().find((panel) => panel.active()));
+
+	/**
+	 * Whether the tabs / pills strip is left out because it would hold a single tab: one tab
+	 * reads as navigation that leads nowhere. A removable panel keeps it, since the strip is
+	 * where its close button lives. Not applied to `multiple`, whose blocks are laid out
+	 * around their headers.
+	 */
+	readonly hidesSingleTab = computed(() => {
+		const panels = this.panels();
+		return (
+			!this.isAccordionView() && !this.isCardView() && !this.multiple() && panels.length === 1 && !panels[0].removable()
+		);
+	});
 
 	/** Panel index lookup used by the strip templates and keyboard navigation. */
 	readonly panelIndexMap = computed(() => new Map(this.panels().map((panel, index) => [panel, index])));

@@ -168,6 +168,8 @@ npm install ng-hub-ui-utils
 </hub-panels>
 ```
 
+With a single panel, `tabs` and `pills` render no strip (one tab would be navigation that leads nowhere) and the pane drops its `tabpanel` role. A `removable` panel keeps the strip, as the close button lives there.
+
 ### Pills
 
 ```html

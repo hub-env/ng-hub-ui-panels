@@ -70,8 +70,8 @@ import { HUB_PANEL } from './panel.token';
 	host: {
 		class: 'hub-panels__panel',
 		'[attr.id]': 'accordionView() || cardView() ? null : id()',
-		'[attr.role]': "alertView() ? alertRole() : (accordionView() || cardView() ? null : 'tabpanel')",
-		'[attr.aria-labelledby]': "accordionView() || cardView() ? null : id() + '-link'",
+		'[attr.role]': "alertView() ? alertRole() : (accordionView() || cardView() || tabless() ? null : 'tabpanel')",
+		'[attr.aria-labelledby]': "accordionView() || cardView() || tabless() ? null : id() + '-link'",
 		'[attr.data-variant]': 'cardView() ? (variant() ?? null) : null',
 		'[style.--hub-panels-alert-accent]': 'alertAccent()',
 		'[style.--hub-panels-card-accent]': 'cardAccent()',
@@ -213,6 +213,9 @@ export class HubPanelComponent implements OnDestroy {
 	 * real `<button>`s stay valid and reachable while the row is collapsed.
 	 */
 	readonly headingActionsRef = signal<TemplateRef<unknown> | undefined>(undefined);
+
+	/** Whether the container leaves its strip out (single tab), so no tab exists to label this pane. */
+	protected readonly tabless = computed(() => !this.standalone && (this.tabset?.hidesSingleTab() ?? false));
 
 	/** Whether the owning container renders the accordion visualization. */
 	protected readonly accordionView = computed(() => !this.standalone && (this.tabset?.isAccordionView() ?? false));

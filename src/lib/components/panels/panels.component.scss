@@ -381,6 +381,12 @@
 			border-end-end-radius: var(--hub-panels-border-radius);
 		}
 
+		// With no strip above it the panel closes its own top edge.
+		&.hub-panels--single-tab > .hub-panels__content {
+			border-top: var(--hub-panels-border-width) solid var(--hub-panels-border-color);
+			border-radius: var(--hub-panels-border-radius);
+		}
+
 		.hub-panels__nav--tabs .hub-panels__nav-link--active {
 			border-color: var(--hub-panels-border-color);
 			border-bottom-color: var(--hub-panels-tab-bg-active);

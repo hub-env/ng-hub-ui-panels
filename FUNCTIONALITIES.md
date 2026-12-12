@@ -12,6 +12,7 @@ The library ships five components — `hub-panels` (the container), `hub-panel` 
 |                       | Rounded pills (`type="pills"`)                                     |       ✅        |
 |                       | Stacked accordion (`type="accordion"`)                             |       ✅        |
 |                       | Chromeless cards (`type="card"`)                                   |       ✅        |
+|                       | Lone panel in `tabs` / `pills`: no strip (removable keeps it)      |       ✅        |
 | **Strip Layout**      | Vertical strip beside the content (`vertical`)                     |       ✅        |
 |                       | Headers stretched to equal width (`justified`)                     |       ✅        |
 |                       | Scroll buttons on overflow (`scrollable`)                          |       ✅        |
@@ -126,6 +127,7 @@ The library ships five components — `hub-panels` (the container), `hub-panel` 
 | Category         | Functionality                                              | Example Covered |
 | :--------------- | :--------------------------------------------------------- | :-------------: |
 | **Tabs / pills** | `role="tablist"` / `tab` / `tabpanel` with `aria-selected` |       ✅        |
+|                  | Lone panel drops `tabpanel` and `aria-labelledby`          |       ✅        |
 | **Accordion**    | Disclosure button with `aria-expanded` / `aria-controls`   |       ✅        |
 |                  | Inert collapsed region                                     |       ✅        |
 | **Alert**        | `role="alert"` on an alert panel                           |       ✅        |

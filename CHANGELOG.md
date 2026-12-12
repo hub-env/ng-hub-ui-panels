@@ -5,6 +5,12 @@ All notable changes to the ng-hub-ui-panels library will be documented in this f
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [22.20.0] - 2026-12-12
+
+### Fixed
+
+- **A single panel no longer shows a tab strip.** With one `hub-panel` in `tabs` or `pills`, the header still drew a strip holding that one tab, which reads as navigation that leads nowhere. The strip is now left out and the content renders on its own; the pane drops `role="tabpanel"` and `aria-labelledby` because no tab exists to point at. A removable panel keeps its strip (the close button lives there), and `multiple`, accordion and card views are unchanged. A product that hid the strip with `:has(.hub-panels__nav-item:only-child)` can drop that rule.
+
 ## [22.19.1] - 2026-12-12
 
 ### Fixed

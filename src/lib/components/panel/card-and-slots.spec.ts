@@ -45,6 +45,7 @@ class StandaloneHost {}
 				<div hubPanelHeader>Tab header</div>
 				Body A
 			</hub-panel>
+			<hub-panel heading="B">Body B</hub-panel>
 		</hub-panels>
 	`
 })
@@ -66,6 +67,7 @@ class AlertHost {}
 	template: `
 		<hub-panels type="tabs">
 			<hub-panel heading="A" appearance="alert" variant="danger">Body A</hub-panel>
+			<hub-panel heading="B">Body B</hub-panel>
 		</hub-panels>
 	`
 })
@@ -106,6 +108,7 @@ class NestedFeatureComponent {}
 	template: `
 		<hub-panels type="tabs">
 			<hub-panel heading="Tab A"><spec-nested-feature /></hub-panel>
+			<hub-panel heading="Tab B">Body B</hub-panel>
 		</hub-panels>
 	`
 })
@@ -119,6 +122,7 @@ class NestedStandaloneInTabsHost {}
 			@if (true) {
 				<hub-panel heading="Wrapped">Wrapped body</hub-panel>
 			}
+			<hub-panel heading="Other">Other body</hub-panel>
 		</hub-panels>
 	`
 })
@@ -193,9 +197,9 @@ describe('panels card view + content header/footer slots', () => {
 			fixture.detectChanges();
 
 			const root = fixture.nativeElement as HTMLElement;
-			// The outer group only registered its direct child: one tab link, one tabpanel.
-			expect(root.querySelectorAll('.hub-panels__nav-link').length).toBe(1);
-			expect(root.querySelectorAll('[role="tabpanel"]').length).toBe(1);
+			// The outer group only registered its direct children: two tab links, two tabpanels.
+			expect(root.querySelectorAll('.hub-panels__nav-link').length).toBe(2);
+			expect(root.querySelectorAll('[role="tabpanel"]').length).toBe(2);
 
 			// The nested panel renders as a standalone card, not as a hidden tab.
 			const nested = root.querySelector('spec-nested-feature .hub-panels__panel') as HTMLElement;
@@ -220,7 +224,7 @@ describe('panels card view + content header/footer slots', () => {
 			const root = fixture.nativeElement as HTMLElement;
 			const link = root.querySelector('.hub-panels__nav-link');
 			expect(link?.textContent).toContain('Wrapped');
-			expect(root.querySelectorAll('[role="tabpanel"]').length).toBe(1);
+			expect(root.querySelectorAll('[role="tabpanel"]').length).toBe(2);
 			expect(root.querySelector('[role="tabpanel"]')?.classList).toContain('hub-panels__panel--active');
 		});
 	});
