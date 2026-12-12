@@ -5,6 +5,12 @@ All notable changes to the ng-hub-ui-panels library will be documented in this f
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [22.19.1] - 2026-12-12
+
+### Fixed
+
+- **The tab wrappers no longer announce themselves as list items.** Each tab button sits in an `<li>` inside the element with `role="tablist"`, and a list item is not allowed there, so assistive technology read the tablist as malformed. The `<li>` now carries `role="presentation"` and keeps its layout. Nothing changes on screen.
+
 ## [22.19.0] - 2026-11-19
 
 ### Added

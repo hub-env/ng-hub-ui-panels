@@ -23,6 +23,7 @@
 							@for (panel of group.headers; track panel) {
 								<li
 									class="hub-panels__nav-item"
+									role="presentation"
 									[class]="panel.customClass()"
 									[class.hub-panels__nav-item--active]="panel.active()"
 									[class.hub-panels__nav-item--disabled]="panel.disabled()"
@@ -110,6 +111,7 @@
 					@for (panel of panels(); track panel; let index = $index) {
 						<li
 							class="hub-panels__nav-item"
+							role="presentation"
 							[class]="panel.customClass()"
 							[class.hub-panels__nav-item--active]="panel.active()"
 							[class.hub-panels__nav-item--disabled]="panel.disabled()"
