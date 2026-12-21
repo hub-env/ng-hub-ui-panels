@@ -5,6 +5,18 @@ All notable changes to the ng-hub-ui-panels library will be documented in this f
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [22.21.0] - 2026-12-21
+
+### Added
+
+- **`--hub-tabs-white-space` for `<hub-tab-nav>`.** The link text no longer has a fixed `white-space: nowrap`. The horizontal strip still defaults to `nowrap`; the `vertical` orientation now defaults to `normal` (and aligns wrapped lines to the start), so long names wrap inside a narrow rail instead of being cut. Set the variable to `nowrap` to keep one line per name.
+- **`--hub-tabs-text-overflow` for `<hub-tab-nav>`.** The name now sits in its own `.hub-tab-nav__nav-label` box, so `text-overflow` can act on it. With `--hub-tabs-white-space: nowrap` and `--hub-tabs-text-overflow: ellipsis`, a name too long for its tab ends in "…". The default is `clip`, which changes nothing.
+
+### Fixed
+
+- **Vertical `<hub-tab-nav>` tabs are square and span the rail.** They kept the top corners of the horizontal tab, so the active line on the end edge bent at its tip and the focus ring showed rounded corners. They now have no rounding. Each tab also takes the full width of the rail, so on a short name such as «Billing» the active line sits at the edge of the rail instead of right after the text.
+- **`<hub-tab-nav>` follows the dark theme without any `--hub-panels-*` variable.** The strip's fallbacks were literal light colours (`#212529` text, `#f8f9fa` hover, `#dee2e6` border), so on a dark theme the unselected names were barely visible. They now fall back to `--hub-sys-text-body`, `--hub-sys-surface-elevated`, `--hub-sys-border-color-default`, `--hub-sys-text-muted`, `--hub-sys-color-primary-emphasis`, `--hub-sys-color-primary-on` and `--hub-sys-focus-ring-*`. Inside a `<hub-panels>` subtree nothing changes.
+
 ## [22.20.0] - 2026-12-12
 
 ### Fixed

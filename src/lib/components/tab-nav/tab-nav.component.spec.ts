@@ -7,7 +7,15 @@ import type { HubTabNavItem } from './tab-nav.types';
 @Component({
 	standalone: true,
 	imports: [HubTabNavComponent],
-	template: ` <hub-tab-nav [items]="items" [active]="active" [appearance]="appearance" (activeChange)="onChange($event)" /> `
+	template: `
+		<hub-tab-nav
+			[items]="items"
+			[active]="active"
+			[appearance]="appearance"
+			[vertical]="vertical"
+			(activeChange)="onChange($event)"
+		/>
+	`
 })
 class HostComponent {
 	items: HubTabNavItem[] = [
@@ -18,6 +26,7 @@ class HostComponent {
 	];
 	active: unknown = 'a';
 	appearance: 'tabs' | 'pills' = 'tabs';
+	vertical = false;
 	readonly changes: unknown[] = [];
 
 	onChange(value: unknown): void {
@@ -123,5 +132,13 @@ describe('HubTabNavComponent', () => {
 		host.appearance = 'pills';
 		await settle(fixture);
 		expect(fixture.nativeElement.querySelector('.hub-tab-nav__nav--pills')).toBeTruthy();
+	});
+
+	it('renders the vertical modifier that switches link text to wrapping', async () => {
+		host.vertical = true;
+		await settle(fixture);
+		const nav: HTMLElement = fixture.nativeElement.querySelector('[role="tablist"]');
+		expect(nav.classList.contains('hub-tab-nav__nav--vertical')).toBe(true);
+		expect(nav.getAttribute('aria-orientation')).toBe('vertical');
 	});
 });

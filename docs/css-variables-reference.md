@@ -112,6 +112,12 @@ is nested in a themed panels subtree, literal fallbacks otherwise).
 | --- | --- |
 | `--hub-tabs-indicator-color` | `var(--hub-panels-accent, var(--hub-sys-color-primary, #0d6efd))` |
 | `--hub-tabs-gap` | `0` |
+| `--hub-tabs-white-space` | `nowrap` (`normal` when `vertical`) |
+| `--hub-tabs-text-overflow` | `clip` (`ellipsis` cuts a one-line name with "…"; pair it with `--hub-tabs-white-space: nowrap`) |
+
+The fallbacks of the strip read `--hub-sys-*` tokens (`text-body`, `border-color-default`,
+`surface-elevated`, `text-muted`, `color-primary-emphasis`, `color-primary-on`, `focus-ring-*`),
+so outside a themed panels subtree the strip follows the active `ng-hub-ui-ds` theme.
 
 ---
 

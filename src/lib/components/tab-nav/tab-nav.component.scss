@@ -4,7 +4,8 @@
 //
 // Reuses the `<hub-panels>` strip look by consuming the same public
 // `--hub-panels-*` tokens (inherited when nested in a themed panels subtree,
-// literal fallbacks otherwise), plus two strip-local tokens declared below.
+// `--hub-sys-*` design-system fallbacks otherwise, so the strip follows the active
+// theme), plus the strip-local tokens below.
 // Owns NO content — it renders only the header row.
 //
 // ViewEncapsulation.None: every rule stays namespaced under `.hub-tab-nav*`.
@@ -16,6 +17,10 @@
 	--hub-tabs-indicator-color: var(--hub-panels-accent, var(--hub-sys-color-primary, #0d6efd));
 	// Gap between tabs. `0` for the underlined tabs, re-based for the pills row.
 	--hub-tabs-gap: 0;
+	// Not declared here on purpose: `--hub-tabs-white-space` (default `nowrap`, `normal`
+	// in the vertical orientation) and `--hub-tabs-text-overflow` (default `clip`) are
+	// read where they are used, so a value set on the host or any ancestor is not
+	// shadowed by a declaration on the strip.
 
 	display: block;
 	width: 100%;
@@ -43,7 +48,8 @@
 		list-style: none;
 
 		&--tabs {
-			border-bottom: var(--hub-panels-border-width, 1px) solid var(--hub-panels-border-color, #dee2e6);
+			border-bottom: var(--hub-panels-border-width, 1px) solid
+				var(--hub-panels-border-color, var(--hub-sys-border-color-default, #dee2e6));
 		}
 
 		&--pills {
@@ -66,9 +72,22 @@
 		&--vertical {
 			flex-direction: column;
 
+			// A rail is narrower than its longest label, so names wrap instead of being cut.
+			// Full rail width, so the indicator sits at the edge of the rail and not
+			// right after a short name.
+			.hub-tab-nav__nav-link {
+				width: 100%;
+				text-align: start;
+			}
+
+			.hub-tab-nav__nav-label {
+				white-space: var(--hub-tabs-white-space, normal);
+			}
+
 			&.hub-tab-nav__nav--tabs {
 				border-bottom: 0;
-				border-inline-end: var(--hub-panels-border-width, 1px) solid var(--hub-panels-border-color, #dee2e6);
+				border-inline-end: var(--hub-panels-border-width, 1px) solid
+					var(--hub-panels-border-color, var(--hub-sys-border-color-default, #dee2e6));
 			}
 		}
 	}
@@ -76,6 +95,16 @@
 	&__nav-item {
 		display: flex;
 		flex: 0 0 auto;
+	}
+
+	// The label is its own box so `text-overflow` has something to act on: it only
+	// applies to a block that clips, and the link itself is an inline-flex container.
+	// With the default `clip` and wrapping text nothing is ever hidden.
+	&__nav-label {
+		min-width: 0;
+		overflow: hidden;
+		white-space: var(--hub-tabs-white-space, nowrap);
+		text-overflow: var(--hub-tabs-text-overflow, clip);
 	}
 
 	&__nav-link {
@@ -88,8 +117,9 @@
 		font-size: var(--hub-panels-tab-font-size, 1rem);
 		font-weight: var(--hub-panels-tab-font-weight, 500);
 		line-height: var(--hub-panels-tab-line-height, 1.5);
-		white-space: nowrap;
-		color: var(--hub-panels-tab-color, #212529);
+		max-width: 100%;
+		min-width: 0;
+		color: var(--hub-panels-tab-color, var(--hub-sys-text-body, #212529));
 		background: var(--hub-panels-tab-bg, transparent);
 		border: var(--hub-panels-tab-border-width, 1px) solid transparent;
 		border-start-start-radius: var(--hub-panels-tab-border-radius, 0.375rem);
@@ -98,23 +128,34 @@
 		transition: var(--hub-panels-tab-transition, all 0.2s ease-in-out);
 
 		&:hover:not(:disabled):not(.hub-tab-nav__nav-link--active) {
-			color: var(--hub-panels-nav-link-hover-color, var(--hub-panels-accent-emphasis, #0a58ca));
-			background: var(--hub-panels-tab-bg-hover, #f8f9fa);
+			color: var(
+				--hub-panels-nav-link-hover-color,
+				var(--hub-panels-accent-emphasis, var(--hub-sys-color-primary-emphasis, #0a58ca))
+			);
+			background: var(--hub-panels-tab-bg-hover, var(--hub-sys-surface-elevated, #f8f9fa));
 		}
 
 		&:focus-visible {
 			z-index: 1;
 			outline: 0;
-			box-shadow: 0 0 0 var(--hub-panels-tab-focus-ring-width, 0.25rem)
-				var(--hub-panels-tab-focus-ring-color, rgba(13, 110, 253, 0.25));
+			box-shadow: 0 0 0 var(--hub-panels-tab-focus-ring-width, var(--hub-sys-focus-ring-width, 0.25rem))
+				var(--hub-panels-tab-focus-ring-color, var(--hub-sys-focus-ring-color, rgba(13, 110, 253, 0.25)));
 		}
 
 		&--active {
-			color: var(--hub-panels-nav-link-active-color, var(--hub-tabs-indicator-color));
+			// Text is painted with the emphasis role of the indicator colour, not the colour
+			// itself: a themed primary (e.g. sunset) measured 3.35:1 as a label on its page.
+			color: var(
+				--hub-panels-nav-link-active-color,
+				oklch(
+					from var(--hub-tabs-indicator-color)
+						clamp(var(--hub-sys-emphasis-lightness-min, 0), l, var(--hub-sys-emphasis-lightness-max, 0.45)) c h
+				)
+			);
 		}
 
 		&:disabled {
-			color: var(--hub-panels-tab-color-disabled, #6c757d);
+			color: var(--hub-panels-tab-color-disabled, var(--hub-sys-text-muted, #6c757d));
 			background: transparent;
 			cursor: not-allowed;
 		}
@@ -138,6 +179,9 @@
 				margin-inline-end: calc(-1 * var(--hub-panels-border-width, 1px));
 				border-bottom: var(--hub-panels-tab-border-width, 1px) solid transparent;
 				border-inline-end: 2px solid transparent;
+				// A rail reads as a list with a straight indicator: any rounding from the
+				// horizontal tab bends the indicator at its tips and shows in the focus ring.
+				border-radius: 0;
 			}
 
 			.hub-tab-nav__nav-link--active {
@@ -153,7 +197,7 @@
 		}
 
 		.hub-tab-nav__nav-link--active {
-			color: var(--hub-panels-pill-color-active, #fff);
+			color: var(--hub-panels-pill-color-active, var(--hub-sys-color-primary-on, #fff));
 			background: var(--hub-panels-pill-bg-active, var(--hub-tabs-indicator-color));
 			border-color: transparent;
 		}
