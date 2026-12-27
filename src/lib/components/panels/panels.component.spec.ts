@@ -61,7 +61,11 @@ describe('HubPanelsComponent', () => {
 		await settle(fixture);
 		const scroller = fixture.nativeElement.querySelector('.hub-panels__nav-scroller') as HTMLElement;
 		const tabs = Array.from(fixture.nativeElement.querySelectorAll('.hub-panels__nav-item')) as HTMLElement[];
-		Object.defineProperties(scroller, { clientWidth: { value: 100 }, scrollWidth: { value: 240 }, scrollLeft: { value: 0, writable: true } });
+		Object.defineProperties(scroller, {
+			clientWidth: { value: 100 },
+			scrollWidth: { value: 240 },
+			scrollLeft: { value: 0, writable: true }
+		});
 		scroller.getBoundingClientRect = () => ({ left: 0, right: 100, width: 100 }) as DOMRect;
 		tabs[2].getBoundingClientRect = () => ({ left: 160, right: 240, width: 80 }) as DOMRect;
 
