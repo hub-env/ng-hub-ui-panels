@@ -57,6 +57,20 @@ describe('HubPanelsComponent', () => {
 		return Array.from(fixture.nativeElement.querySelectorAll('.hub-panels__multiple-block .hub-panels__nav'));
 	}
 
+	it('scrolls the strip, and only the strip, until the active tab is inside', async () => {
+		await settle(fixture);
+		const scroller = fixture.nativeElement.querySelector('.hub-panels__nav-scroller') as HTMLElement;
+		const tabs = Array.from(fixture.nativeElement.querySelectorAll('.hub-panels__nav-item')) as HTMLElement[];
+		Object.defineProperties(scroller, { clientWidth: { value: 100 }, scrollWidth: { value: 240 }, scrollLeft: { value: 0, writable: true } });
+		scroller.getBoundingClientRect = () => ({ left: 0, right: 100, width: 100 }) as DOMRect;
+		tabs[2].getBoundingClientRect = () => ({ left: 160, right: 240, width: 80 }) as DOMRect;
+
+		navLinks()[2].click();
+		await settle(fixture);
+
+		expect(scroller.scrollLeft).toBe(140);
+	});
+
 	function multipleBlocks(): HTMLElement[] {
 		return Array.from(fixture.nativeElement.querySelectorAll('.hub-panels__multiple-block'));
 	}

@@ -5,6 +5,14 @@ All notable changes to the ng-hub-ui-panels library will be documented in this f
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+No breaking changes.
+
+### Fixed
+
+- **The active tab of `hub-panels` is always inside the strip.** With more tabs than fit, activating one from code, the keyboard, the URL or a form left it cut or hidden. The strip now scrolls to it, and the page stays where it is.
+
 ## [22.21.0] - 2026-12-21
 
 ### Added

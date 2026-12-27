@@ -2,6 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import {
 	contentChildren,
 	afterNextRender,
+	afterRenderEffect,
 	booleanAttribute,
 	ChangeDetectionStrategy,
 	Component,
@@ -10,6 +11,7 @@ import {
 	ElementRef,
 	forwardRef,
 	inject,
+	Injector,
 	input,
 	output,
 	Renderer2,
@@ -110,6 +112,7 @@ export class HubPanelsComponent implements ControlValueAccessor {
 	readonly #renderer = inject(Renderer2);
 	readonly #elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
 	readonly #destroyRef = inject(DestroyRef);
+	readonly #injector = inject(Injector);
 
 	/** Container-wide defaults (aria labels, default type, keyboard toggle). */
 	protected readonly config = inject(HubPanelsConfig);
@@ -303,6 +306,9 @@ export class HubPanelsComponent implements ControlValueAccessor {
 	/** Whether the strip cannot scroll further forward. */
 	readonly forwardIsDisabled = signal(false);
 
+	/** The tab the strip is being scrolled to, until the first scroll event that move causes. */
+	#revealedIndex: number | null = null;
+
 	#isDestroyed = false;
 	#syncScheduled = false;
 	#viewInitialised = false;
@@ -318,6 +324,13 @@ export class HubPanelsComponent implements ControlValueAccessor {
 	constructor() {
 		this.#destroyRef.onDestroy(() => {
 			this.#isDestroyed = true;
+		});
+
+		afterRenderEffect(() => {
+			const active = this.activePanel();
+			if (active && !this.isAccordionView()) {
+				this.#revealTab(this.panelIndex(active));
+			}
 		});
 
 		afterNextRender(() => {
@@ -638,7 +651,15 @@ export class HubPanelsComponent implements ControlValueAccessor {
 
 	/** Updates the scroll buttons as the strip scrolls. */
 	protected onScroll(): void {
+		const revealed = this.#revealedIndex;
+		const hadNoBackwardButton = this.backwardIsDisabled();
+		this.#revealedIndex = null;
 		this.updateScrollButtons();
+		// The backward button that has just come in takes its width from the frame, and the tab
+		// that was fitted against the old frame would be left behind its edge.
+		if (revealed !== null && hadNoBackwardButton !== this.backwardIsDisabled()) {
+			afterNextRender(() => this.#revealTab(revealed), { injector: this.#injector });
+		}
 	}
 
 	/** Global index of a panel within the projected strip order. */
@@ -673,6 +694,30 @@ export class HubPanelsComponent implements ControlValueAccessor {
 			(total, button) => (button ? total + contentBoxWidth(button) : total),
 			0
 		);
+	}
+
+	/**
+	 * Brings a tab inside the strip when the strip is wider than its frame.
+	 *
+	 * Moves only the strip, by the distance that is missing: `scrollIntoView` would also scroll
+	 * the page to a set of tabs the person is not looking at. Working with the difference between
+	 * the two boxes holds in both writing directions.
+	 */
+	#revealTab(index: number): void {
+		const scroller = this.navScroller()?.nativeElement;
+		const tab = scroller?.querySelectorAll<HTMLElement>('.hub-panels__nav-item')[index];
+		if (!scroller || !tab || scroller.scrollWidth <= scroller.clientWidth) {
+			return;
+		}
+		const frame = scroller.getBoundingClientRect();
+		const box = tab.getBoundingClientRect();
+		// A tab wider than the frame shows its left edge rather than jumping between both.
+		const missing =
+			box.left < frame.left || box.width > frame.width ? box.left - frame.left : Math.max(0, box.right - frame.right);
+		if (Math.abs(missing) >= 1) {
+			this.#revealedIndex = index;
+			scroller.scrollLeft += missing;
+		}
 	}
 
 	/** Index of the enabled panel closest to `index`, or `-1` when none exists. */
