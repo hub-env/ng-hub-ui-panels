@@ -225,6 +225,19 @@ Set the default for the whole app through `HubPanelsConfig`:
 providers: [{ provide: HubPanelsConfig, useValue: { ...new HubPanelsConfig(), togglePosition: 'start' } }];
 ```
 
+#### Heading level — `headingLevel`
+
+Every accordion row is a heading, `h2` unless you say otherwise. Set `headingLevel` to one
+more than the heading the accordion sits under. It changes what a screen reader announces,
+never how the rows look.
+
+```html
+<h3>Frequently asked questions</h3>
+<hub-panels type="accordion" [headingLevel]="4">…</hub-panels>
+```
+
+`HubPanelsConfig.headingLevel` sets it for the whole app.
+
 ### Cards
 
 `type="card"` drops the navigation strip entirely: every panel is always visible
@@ -428,6 +441,7 @@ the active panel follows the current URL (`tabs` / `pills` views only).
 | `multiple`       | `boolean`                                      | `false`     | Accordion: allow several panels expanded at once.                                                                                                         |
 | `flush`          | `boolean`                                      | `false`     | Accordion: edge-to-edge layout without outer chrome.                                                                                                      |
 | `togglePosition` | `HubPanelsTogglePosition` (`'start' \| 'end'`) | `'end'`     | Accordion: side of the header row the disclosure chevron sits on (logical, so it mirrors under RTL).                                                      |
+| `headingLevel`   | `HubPanelsHeadingLevel` (1 to 6)               | `undefined` | Accordion: heading level announced for every row. Unset, the rows are `h2`.                                                                               |
 | `variant`        | `HubPanelVariant \| string`                    | `undefined` | Semantic accent of the navigation strip (active/hover tab, active pill, active accordion header). Any string works: it reads `--hub-sys-color-<variant>`. |
 | `bindValue`      | `string`                                       | `undefined` | Dot-notation path applied to each panel value.                                                                                                            |
 | `compareWith`    | `(a, b) => boolean`                            | `===`       | Equality used to match form values.                                                                                                                       |

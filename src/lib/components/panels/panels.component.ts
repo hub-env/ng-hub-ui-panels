@@ -26,7 +26,13 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 
-import type { HubPanelsTogglePosition, HubPanelVariant, PanelChangeEvent, PanelsType } from '../../models/panels.types';
+import type {
+	HubPanelsHeadingLevel,
+	HubPanelsTogglePosition,
+	HubPanelVariant,
+	PanelChangeEvent,
+	PanelsType
+} from '../../models/panels.types';
 import { HubPanelsConfig } from '../../services/panels-config.service';
 import { contentBoxWidth } from '../../utils/content-box-width';
 import { readByPath } from '../../utils/read-by-path';
@@ -168,6 +174,13 @@ export class HubPanelsComponent implements ControlValueAccessor {
 	 * logical properties, so it mirrors automatically under `dir="rtl"`.
 	 */
 	readonly togglePosition = input<HubPanelsTogglePosition>(this.config.togglePosition);
+
+	/**
+	 * Accordion view: heading level announced for every row. Set it to one more than the heading
+	 * the accordion sits under. It only changes what assistive technology reads, never how the
+	 * rows look. Defaults to `HubPanelsConfig.headingLevel`, and then to the rows' own `h2`.
+	 */
+	readonly headingLevel = input<HubPanelsHeadingLevel | undefined>(this.config.headingLevel);
 
 	/**
 	 * Semantic accent applied to the navigation strip — the active/hover tab, the

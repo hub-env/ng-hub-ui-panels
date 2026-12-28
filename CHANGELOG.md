@@ -5,6 +5,14 @@ All notable changes to the ng-hub-ui-panels library will be documented in this f
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [22.22.0] - 2026-12-27
+
+No breaking changes.
+
+### Added
+
+- **`headingLevel` sets the level of the accordion rows.** They were always an `h2`, so an accordion inside a deeper section broke the heading order of the page. The input takes 1 to 6 and only changes what assistive technology announces, never how the rows look. `HubPanelsConfig.headingLevel` sets it for the whole application. Left unset, nothing changes.
+
 ## [22.21.1] - 2026-12-27
 
 No breaking changes.

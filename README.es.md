@@ -226,6 +226,19 @@ Fija el valor por defecto de toda la app con `HubPanelsConfig`:
 providers: [{ provide: HubPanelsConfig, useValue: { ...new HubPanelsConfig(), togglePosition: 'start' } }];
 ```
 
+#### Nivel de título — `headingLevel`
+
+Cada fila del accordion es un encabezado, `h2` si no dices otra cosa. Pon en `headingLevel` un
+nivel más que el del título bajo el que va el accordion. Cambia lo que anuncia el lector de
+pantalla, nunca el aspecto de las filas.
+
+```html
+<h3>Preguntas frecuentes</h3>
+<hub-panels type="accordion" [headingLevel]="4">…</hub-panels>
+```
+
+`HubPanelsConfig.headingLevel` lo fija para toda la aplicación.
+
 ### Cards
 
 `type="card"` elimina por completo la tira de navegación: cada panel está siempre
@@ -430,6 +443,7 @@ Cuando el panel activo está enrutado, el área de contenido renderiza un
 | `multiple`       | `boolean`                                      | `false`     | Accordion: permite varios paneles expandidos a la vez.                                                                                                             |
 | `flush`          | `boolean`                                      | `false`     | Accordion: layout a sangre sin marco exterior.                                                                                                                     |
 | `togglePosition` | `HubPanelsTogglePosition` (`'start' \| 'end'`) | `'end'`     | Accordion: lado de la fila de cabecera en el que se sitúa el chevron (es lógico, así que se refleja en RTL).                                                       |
+| `headingLevel`   | `HubPanelsHeadingLevel` (1 a 6)                | `undefined` | Accordion: nivel de título que se anuncia para cada fila. Sin definir, las filas son `h2`.                                                                         |
 | `variant`        | `HubPanelVariant \| string`                    | `undefined` | Acento semántico de la tira de navegación (tab activo/hover, pill activa, cabecera de accordion activa). Acepta cualquier string: lee `--hub-sys-color-<variant>`. |
 | `bindValue`      | `string`                                       | `undefined` | Ruta dot-notation aplicada al valor de cada panel.                                                                                                                 |
 | `compareWith`    | `(a, b) => boolean`                            | `===`       | Igualdad usada para cotejar valores de formulario.                                                                                                                 |

@@ -42,3 +42,6 @@ export interface PanelChangeEvent {
 	 */
 	prev?: HubPanelComponent;
 }
+
+/** Heading level announced by assistive technology, from `h1` to `h6`. */
+export type HubPanelsHeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;

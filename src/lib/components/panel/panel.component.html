@@ -1,5 +1,9 @@
 @if (accordionView()) {
-	<h2 class="hub-panels__accordion-header" [class.hub-panels__accordion-header--expanded]="active()">
+	<h2
+		class="hub-panels__accordion-header"
+		[class.hub-panels__accordion-header--expanded]="active()"
+		[attr.aria-level]="tabset?.headingLevel()"
+	>
 		<button
 			type="button"
 			class="hub-panels__accordion-btn"

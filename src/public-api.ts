@@ -14,6 +14,7 @@ export { HubSidePanelComponent } from './lib/components/side-panel/side-panel.co
 export { HubPanelsConfig } from './lib/services/panels-config.service';
 export type {
 	HubPanelAppearance,
+	HubPanelsHeadingLevel,
 	HubPanelsTogglePosition,
 	HubPanelVariant,
 	PanelChangeEvent,

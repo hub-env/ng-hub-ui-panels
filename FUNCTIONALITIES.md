@@ -20,6 +20,7 @@ The library ships five components — `hub-panels` (the container), `hub-panel` 
 |                       | Grouped visible blocks in `multiple` tabs / pills                  |       ✅        |
 | **Accordion Options** | Edge-to-edge layout (`flush`)                                      |       ✅        |
 |                       | Chevron side (`togglePosition="start" \| "end"`)                   |       ✅        |
+|                       | Heading level of the rows (`headingLevel`)                         |       ❌        |
 |                       | Animated grid-based collapse                                       |       ✅        |
 | **Theming**           | Strip accent (`variant`, open set via `--hub-sys-color-<variant>`) |       ✅        |
 | **Forms**             | `ControlValueAccessor` with `formControl` / `ngModel`              |       ✅        |
